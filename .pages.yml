@@ -5,8 +5,9 @@ media:
 content:
   - name: articles
     label: Articles
-    path: content/articles
     type: collection
+    path: content/articles
+    filename: "{year}-{month}-{day}-{fields.title}.md"
     fields:
       - name: title
         label: Title
@@ -17,7 +18,7 @@ content:
         default: true
       - name: publishedAt
         label: Published At
-        type: date
+        type: string
       - name: sourceUrl
         label: Source URL
         type: string
@@ -27,47 +28,186 @@ content:
       - name: body
         label: Body
         type: rich-text
+
   - name: deals
     label: Deals Feed
-    path: content/deals/deals.json
     type: file
+    path: content/deals/deals.json
+    list: true
     fields:
-      - name: deals
-        label: Deals
-        type: object
-        list: true
+      - name: id
+        label: ID
+        type: string
+      - name: slug
+        label: Slug
+        type: string
+      - name: title
+        label: Title
+        type: string
+      - name: url
+        label: URL
+        type: string
+      - name: source
+        label: Source
+        type: string
+      - name: badge
+        label: Badge
+        type: string
+      - name: summary
+        label: Summary
+        type: text
+      - name: catch
+        label: Catch
+        type: text
+      - name: promoCode
+        label: Promo Code
+        type: string
+      - name: isAffiliate
+        label: Is Affiliate
+        type: boolean
+      - name: verifiedAt
+        label: Verified At
+        type: string
+      - name: status
+        label: Status
+        type: string
+
   - name: sponsors
     label: Sponsors & Pins
-    path: content/sponsors/sponsors.json
     type: file
+    path: content/sponsors/sponsors.json
+    list: true
     fields:
-      - name: sponsors
-        label: Sponsors
-        type: object
-        list: true
+      - name: id
+        label: ID
+        type: string
+      - name: placement
+        label: Placement
+        type: string
+      - name: title
+        label: Title
+        type: string
+      - name: summary
+        label: Summary
+        type: text
+      - name: catch
+        label: Catch
+        type: text
+      - name: url
+        label: URL
+        type: string
+      - name: promoCode
+        label: Promo Code
+        type: string
+      - name: badge
+        label: Badge
+        type: string
+      - name: newsletterDate
+        label: Newsletter Date
+        type: string
+      - name: startsAt
+        label: Starts At
+        type: string
+      - name: endsAt
+        label: Ends At
+        type: string
+      - name: active
+        label: Active
+        type: boolean
+
   - name: affiliates
     label: Affiliates
-    path: content/config/affiliates.json
     type: file
+    path: content/config/affiliates.json
+    list: true
     fields:
-      - name: affiliates
-        label: Affiliates
-        type: object
-        list: true
+      - name: id
+        label: ID
+        type: string
+      - name: domain
+        label: Domain
+        type: string
+      - name: refUrl
+        label: Referral URL
+        type: string
+      - name: promoCode
+        label: Promo Code
+        type: string
+      - name: commissionModel
+        label: Commission Model
+        type: string
+      - name: payoutMethod
+        label: Payout Method
+        type: string
+      - name: active
+        label: Active
+        type: boolean
+
   - name: sources
     label: Aggregation Sources
-    path: content/config/sources.json
     type: file
+    path: content/config/sources.json
+    list: true
     fields:
-      - name: sources
-        label: Sources
-        type: object
-        list: true
+      - name: id
+        label: ID
+        type: string
+      - name: name
+        label: Name
+        type: string
+      - name: type
+        label: Type
+        type: string
+      - name: url
+        label: Feed URL
+        type: string
+      - name: category
+        label: Category
+        type: string
+      - name: enabled
+        label: Enabled
+        type: boolean
+      - name: timeoutSec
+        label: Timeout (sec)
+        type: number
+
   - name: ads
     label: Ads Config
-    path: content/config/ads.json
     type: file
+    path: content/config/ads.json
     fields:
-      - name: config
-        label: Ads Config
+      - name: maxInFeedPerCards
+        label: Max In-Feed Cards Between Ads
+        type: number
+      - name: fallbackToNewsletter
+        label: Fallback to Newsletter
+        type: boolean
+      - name: slots
+        label: Ad Slots
         type: object
+        list: true
+        fields:
+          - name: id
+            label: ID
+            type: string
+          - name: slot
+            label: Slot
+            type: string
+          - name: active
+            label: Active
+            type: boolean
+          - name: imageUrl
+            label: Image URL
+            type: string
+          - name: targetUrl
+            label: Target URL
+            type: string
+          - name: alt
+            label: Alt Text
+            type: string
+          - name: startsAt
+            label: Starts At
+            type: string
+          - name: endsAt
+            label: Ends At
+            type: string
