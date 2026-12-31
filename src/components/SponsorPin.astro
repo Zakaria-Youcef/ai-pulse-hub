@@ -1,0 +1,50 @@
+---
+interface Sponsor {
+  id: string;
+  placement: string;
+  title: string;
+  summary: string;
+  catch: string;
+  url: string;
+  promoCode?: string | null;
+  badge: string;
+  startsAt: string;
+  endsAt: string;
+  active: boolean;
+}
+const { sponsor } = Astro.props as { sponsor: Sponsor };
+---
+<section class="sponsor-pin" aria-label="Featured deal">
+  <div>
+    <span class="sponsor-label">{sponsor.badge}</span>
+    <h2 style="margin:0.4rem 0 0.35rem;font-size:1.35rem;">{sponsor.title}</h2>
+    <p style="margin:0 0 0.35rem;color:var(--ink);">{sponsor.summary}</p>
+    <p style="margin:0;color:var(--muted);font-size:0.875rem;">Catch: {sponsor.catch}</p>
+  </div>
+  <a class="btn-primary" href={sponsor.url} target="_blank" rel="noopener sponsored">
+    Claim Featured Deal
+  </a>
+</section>
+
+<style>
+  .sponsor-pin {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    background: var(--surface-alt);
+    border: 1px solid var(--sand);
+    border-radius: var(--r-md);
+    padding: 1.5rem;
+    margin: 2rem 0;
+  }
+  .sponsor-label {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+  }
+</style>

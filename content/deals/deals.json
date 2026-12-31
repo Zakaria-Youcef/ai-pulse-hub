@@ -1,0 +1,44 @@
+[
+  {
+    "id": "deal-notebooklm",
+    "slug": "notebooklm",
+    "title": "Google NotebookLM",
+    "url": "https://notebooklm.google.com",
+    "source": "Curated",
+    "badge": "Free Forever",
+    "summary": "Source-grounded research notebooks and Audio Overviews.",
+    "catch": "Higher limits and team controls sit on paid tiers.",
+    "promoCode": null,
+    "isAffiliate": false,
+    "verifiedAt": "2026-12-31T00:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "deal-cloudflare-ai",
+    "slug": "cloudflare-workers-ai",
+    "title": "Cloudflare Workers AI",
+    "url": "https://developers.cloudflare.com/workers-ai/",
+    "source": "Curated",
+    "badge": "API Credits",
+    "summary": "Run serverless inference against open models on a daily free allowance.",
+    "catch": "Daily neuron quota caps heavy workloads; account required.",
+    "promoCode": null,
+    "isAffiliate": false,
+    "verifiedAt": "2026-12-31T00:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "deal-open-webui",
+    "slug": "open-webui",
+    "title": "Open WebUI",
+    "url": "https://github.com/open-webui/open-webui",
+    "source": "Curated",
+    "badge": "Open Source",
+    "summary": "Self-hosted chat interface for local models or bring-your-own API keys.",
+    "catch": "Requires your own hardware or API billing for hosted models.",
+    "promoCode": null,
+    "isAffiliate": false,
+    "verifiedAt": "2026-12-31T00:00:00Z",
+    "status": "active"
+  }
+]

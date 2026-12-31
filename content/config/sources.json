@@ -1,0 +1,29 @@
+[
+  {
+    "id": "ph-ai",
+    "name": "Product Hunt AI",
+    "type": "rss",
+    "url": "https://www.producthunt.com/feed?category=artificial-intelligence",
+    "category": "New Tool",
+    "enabled": true,
+    "timeoutSec": 15
+  },
+  {
+    "id": "reddit-localllama",
+    "name": "Reddit r/LocalLLaMA",
+    "type": "atom",
+    "url": "https://www.reddit.com/r/LocalLLaMA/new/.rss",
+    "category": "Open Source",
+    "enabled": true,
+    "timeoutSec": 15
+  },
+  {
+    "id": "taaft",
+    "name": "There's An AI For That",
+    "type": "rss",
+    "url": "https://theresanaiforthat.com/rss/",
+    "category": "Free Deal",
+    "enabled": true,
+    "timeoutSec": 15
+  }
+]

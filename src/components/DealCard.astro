@@ -1,0 +1,96 @@
+---
+interface Deal {
+  id: string;
+  slug: string;
+  title: string;
+  url: string;
+  source: string;
+  badge: string;
+  summary: string;
+  catch: string;
+  promoCode?: string | null;
+  isAffiliate?: boolean;
+  verifiedAt: string;
+  status: string;
+}
+const { deal } = Astro.props as { deal: Deal };
+const rel = deal.isAffiliate ? "noopener sponsored" : "noopener noreferrer";
+const issueUrl = `https://github.com/YOUR_ORG/ai-pulse-hub/issues/new?title=${encodeURIComponent(`Expired: ${deal.title}`)}&body=${encodeURIComponent(`ID: ${deal.id}\nURL: ${deal.url}`)}`;
+---
+<article class="pin-card" data-badge={deal.badge} data-title={deal.title.toLowerCase()}>
+  <div class="pin-top">
+    <span class="badge">{deal.badge}</span>
+    {deal.isAffiliate && <span class="tag-partner">Partner</span>}
+  </div>
+  <h3 class="pin-title">
+    <a href={`/deals/${deal.slug}`}>{deal.title}</a>
+  </h3>
+  <p class="pin-summary">{deal.summary}</p>
+  <p class="pin-catch">Catch: {deal.catch}</p>
+  <div class="pin-meta mono">Verified {deal.verifiedAt.slice(0, 10)} · {deal.source}</div>
+  <div class="pin-actions">
+    <a class="btn-primary" href={deal.url} target="_blank" rel={rel}>Open Deal</a>
+    {deal.promoCode && (
+      <button class="btn-secondary mono copy-btn" type="button" data-code={deal.promoCode}>
+        Copy {deal.promoCode}
+      </button>
+    )}
+    <a class="report-link" href={issueUrl} target="_blank" rel="noopener noreferrer">Report Expired</a>
+  </div>
+</article>
+
+<style>
+  .pin-card {
+    break-inside: avoid;
+    margin-bottom: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--sand);
+    border-radius: var(--r-md);
+    padding: 1.25rem;
+    box-shadow: var(--shadow);
+  }
+  .pin-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+  }
+  .badge {
+    background: var(--wash);
+    border: 1px solid var(--sand);
+    color: var(--ink);
+    border-radius: var(--r-pill);
+    padding: 0.2rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .tag-partner {
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  .pin-title {
+    margin: 0 0 0.4rem;
+    font-size: 1.1rem;
+    line-height: 1.3;
+  }
+  .pin-title a { color: var(--ink); text-decoration: none; }
+  .pin-title a:hover { color: var(--accent); }
+  .pin-summary { margin: 0 0 0.5rem; color: var(--ink); font-size: 0.95rem; }
+  .pin-catch { margin: 0 0 0.75rem; color: var(--muted); font-size: 0.875rem; }
+  .pin-meta { font-size: 0.75rem; color: var(--silver); margin-bottom: 0.9rem; }
+  .pin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .report-link {
+    margin-left: auto;
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .report-link:hover { color: var(--accent); }
+</style>

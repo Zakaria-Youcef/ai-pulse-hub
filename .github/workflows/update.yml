@@ -1,0 +1,46 @@
+name: AI Pulse Hub Automation
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Ingest feeds and apply affiliate rules
+        run: python scripts/update_deals.py
+
+      - name: Synthesize draft articles (daily at 06:00 UTC)
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 6 * * *'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/rewrite_articles.py
+
+      - name: Check dead links and expired sponsors (weekly)
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 0 * * 0'
+        run: python scripts/check_links.py
+
+      - name: Commit updated content
+        run: |
+          git config user.name "ai-pulse-hub-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add content/
+          if git diff --staged --quiet; then
+            echo "No content changes to commit."
+          else
+            git commit -m "chore: automated deals and draft updates"
+            git push
+          fi

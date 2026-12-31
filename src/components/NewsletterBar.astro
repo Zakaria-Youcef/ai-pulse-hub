@@ -1,0 +1,41 @@
+---
+const { compact = false } = Astro.props as { compact?: boolean };
+---
+<section id="newsletter" class:list={["newsletter", { compact }]} aria-label="Weekly AI deals digest">
+  <div>
+    <h2 style="margin:0 0 0.25rem;font-size:1.25rem;">Sunday Free AI Picks</h2>
+    <p style="margin:0;color:var(--muted);font-size:0.92rem;">
+      One concise email with verified no-card trials, API quotas, and honest catches.
+    </p>
+  </div>
+  <form class="newsletter-form" action="https://YOUR_PUBLICATION.beehiiv.com/subscribe" method="POST" target="_blank">
+    <input type="email" name="email" required placeholder="you@domain.com" aria-label="Email address" />
+    <button class="btn-primary" type="submit">Subscribe</button>
+  </form>
+</section>
+
+<style>
+  .newsletter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: var(--wash);
+    border: 1px solid var(--sand);
+    border-radius: var(--r-md);
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .newsletter.compact { break-inside: avoid; margin-bottom: 1.25rem; }
+  .newsletter-form { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .newsletter-form input {
+    border: 1px solid var(--silver);
+    border-radius: var(--r-sm);
+    padding: 0.65rem 0.9rem;
+    font-size: 0.9rem;
+    min-width: 220px;
+    background: var(--surface);
+    color: var(--ink);
+  }
+</style>

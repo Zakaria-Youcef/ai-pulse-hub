@@ -1,0 +1,73 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: articles
+    label: Articles
+    path: content/articles
+    type: collection
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: draft
+        label: Draft
+        type: boolean
+        default: true
+      - name: publishedAt
+        label: Published At
+        type: date
+      - name: sourceUrl
+        label: Source URL
+        type: string
+      - name: badge
+        label: Badge
+        type: string
+      - name: body
+        label: Body
+        type: rich-text
+  - name: deals
+    label: Deals Feed
+    path: content/deals/deals.json
+    type: file
+    fields:
+      - name: deals
+        label: Deals
+        type: object
+        list: true
+  - name: sponsors
+    label: Sponsors & Pins
+    path: content/sponsors/sponsors.json
+    type: file
+    fields:
+      - name: sponsors
+        label: Sponsors
+        type: object
+        list: true
+  - name: affiliates
+    label: Affiliates
+    path: content/config/affiliates.json
+    type: file
+    fields:
+      - name: affiliates
+        label: Affiliates
+        type: object
+        list: true
+  - name: sources
+    label: Aggregation Sources
+    path: content/config/sources.json
+    type: file
+    fields:
+      - name: sources
+        label: Sources
+        type: object
+        list: true
+  - name: ads
+    label: Ads Config
+    path: content/config/ads.json
+    type: file
+    fields:
+      - name: config
+        label: Ads Config
+        type: object

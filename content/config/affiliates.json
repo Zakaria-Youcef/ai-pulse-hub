@@ -1,0 +1,20 @@
+[
+  {
+    "id": "elevenlabs",
+    "domain": "elevenlabs.io",
+    "refUrl": "https://elevenlabs.io/?from=YOUR_CODE",
+    "promoCode": null,
+    "commissionModel": "22% recurring (12 mo)",
+    "payoutMethod": "verify-before-enable",
+    "active": false
+  },
+  {
+    "id": "gamma",
+    "domain": "gamma.app",
+    "refUrl": "https://gamma.app/?via=YOUR_CODE",
+    "promoCode": "AIPULSE",
+    "commissionModel": "25% recurring (12 mo)",
+    "payoutMethod": "verify-before-enable",
+    "active": false
+  }
+]

@@ -1,0 +1,102 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import DealCard from "../components/DealCard.astro";
+import SponsorPin from "../components/SponsorPin.astro";
+import AdSlot from "../components/AdSlot.astro";
+import NewsletterBar from "../components/NewsletterBar.astro";
+
+import deals from "../../content/deals/deals.json";
+import sponsors from "../../content/sponsors/sponsors.json";
+import adsConfig from "../../content/config/ads.json";
+
+const today = new Date().toISOString().slice(0, 10);
+const activeDeals = deals.filter((d) => d.status === "active");
+const activeSponsors = sponsors.filter(
+  (s) => s.active && s.placement === "featured_deal" && s.startsAt <= today && s.endsAt >= today
+);
+const inFeedAds = (adsConfig.slots || []).filter((slot) => slot.slot === "in_feed");
+const maxPerCards = adsConfig.maxInFeedPerCards || 8;
+---
+<BaseLayout title="AI Pulse Hub">
+  <section class="container hero">
+    <div>
+      <h1 style="font-size:clamp(2.25rem,4.5vw,3.5rem);line-height:1.1;margin:0 0 1rem;">
+        Verified free AI tools and trials, without the card traps.
+      </h1>
+      <p style="color:var(--muted);max-width:56ch;margin:0 0 1.5rem;">
+        Every pin lists what it replaces, the real usage limit, and when it was last checked.
+      </p>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+        <a class="btn-primary" href="#deals">Browse Deals</a>
+        <a class="btn-secondary" href="#newsletter">Join Sunday Digest</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="mono" style="font-size:0.8rem;color:var(--muted);">LIVE FEED STATUS</div>
+      <div style="font-size:2rem;font-weight:700;margin:0.25rem 0;">{activeDeals.length} Verified Pins</div>
+      <div style="color:var(--muted);font-size:0.9rem;">Updated every 6 hours via GitHub Actions</div>
+    </div>
+  </section>
+
+  <section class="container" id="deals">
+    {activeSponsors.map((sp) => <SponsorPin sponsor={sp} />)}
+
+    <div class="masonry">
+      {activeDeals.map((deal, idx) => (
+        <>
+          <DealCard deal={deal} />
+          {(idx + 1) % maxPerCards === 0 && (
+            <AdSlot
+              ad={inFeedAds[Math.floor(idx / maxPerCards) % Math.max(inFeedAds.length, 1)]}
+              fallbackToNewsletter={adsConfig.fallbackToNewsletter}
+            />
+          )}
+        </>
+      ))}
+    </div>
+  </section>
+
+  <section class="container" id="articles" style="margin-top:3rem;">
+    <h2 style="font-size:1.5rem;margin:0 0 1rem;">Recent AI Briefs</h2>
+    <p style="color:var(--muted);margin:0;">
+      Drafted in <code>content/articles/</code> and published after quick review in Pages CMS.
+    </p>
+    <NewsletterBar />
+  </section>
+
+  <script>
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const code = btn.getAttribute("data-code");
+        if (!code) return;
+        await navigator.clipboard.writeText(code);
+        const prev = btn.textContent;
+        btn.textContent = "Copied";
+        setTimeout(() => { btn.textContent = prev; }, 1500);
+      });
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    align-items: center;
+    padding: 3rem 1.5rem 1.5rem;
+  }
+  .hero-card {
+    background: var(--surface-alt);
+    border-radius: var(--r-md);
+    padding: 2rem;
+    border: 1px solid var(--sand);
+  }
+  .masonry {
+    column-count: 1;
+    column-gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+  @media (min-width: 768px) { .masonry { column-count: 2; } }
+  @media (min-width: 1080px) { .masonry { column-count: 3; } }
+</style>

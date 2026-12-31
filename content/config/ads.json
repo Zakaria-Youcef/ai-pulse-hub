@@ -1,0 +1,26 @@
+{
+  "maxInFeedPerCards": 8,
+  "fallbackToNewsletter": true,
+  "slots": [
+    {
+      "id": "header_banner",
+      "slot": "header",
+      "active": false,
+      "imageUrl": "",
+      "targetUrl": "",
+      "alt": "",
+      "startsAt": "2026-12-31",
+      "endsAt": "2027-01-31"
+    },
+    {
+      "id": "in_feed_1",
+      "slot": "in_feed",
+      "active": false,
+      "imageUrl": "",
+      "targetUrl": "",
+      "alt": "",
+      "startsAt": "2026-12-31",
+      "endsAt": "2027-01-31"
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = "Verified free AI tools, no-card trials, and deal pins." } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title} | AI Pulse Hub</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-alt: #e0e0d9;
+        --sand: #e5e5e0;
+        --ink: #211922;
+        --muted: #62625b;
+        --silver: #91918c;
+        --accent: #e60023;
+        --accent-hover: #c5001e;
+        --wash: hsla(60, 20%, 98%, 0.85);
+        --r-sm: 16px;
+        --r-md: 20px;
+        --r-pill: 9999px;
+        --shadow: 0 2px 12px rgba(33, 25, 34, 0.06);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.6;
+      }
+      .container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: var(--surface);
+        border-bottom: 1px solid var(--sand);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.9rem 0;
+      }
+      .brand {
+        font-weight: 700;
+        font-size: 1.15rem;
+        color: var(--ink);
+        text-decoration: none;
+        letter-spacing: -0.02em;
+      }
+      .nav-links {
+        display: flex;
+        gap: 1.25rem;
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+      .nav-links a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .nav-links a:hover { color: var(--ink); }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--accent);
+        color: var(--surface);
+        border: 0;
+        border-radius: var(--r-sm);
+        padding: 0.7rem 1.15rem;
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background 0.2s ease, transform 0.15s ease;
+      }
+      .btn-primary:hover { background: var(--accent-hover); }
+      .btn-primary:active { transform: translateY(1px); }
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--sand);
+        color: var(--ink);
+        border: 0;
+        border-radius: var(--r-sm);
+        padding: 0.65rem 1rem;
+        font-weight: 500;
+        font-size: 0.875rem;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .mono {
+        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      }
+      footer {
+        margin-top: clamp(4rem, 8vw, 6rem);
+        border-top: 1px solid var(--sand);
+        padding: 2rem 0 3rem;
+        color: var(--muted);
+        font-size: 0.875rem;
+      }
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.25rem;
+        margin-top: 0.75rem;
+      }
+      .footer-links a { color: var(--muted); text-decoration: none; }
+      .footer-links a:hover { color: var(--ink); }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <a class="brand" href="/">AI Pulse Hub</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/#deals">Deals</a>
+          <a href="/#articles">Briefs</a>
+          <a href="/disclosure">Disclosure</a>
+        </nav>
+        <a class="btn-primary" href="/#newsletter">Get Weekly Picks</a>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <div class="container">
+        <p style="margin:0;">
+          Some links on AI Pulse Hub are affiliate or sponsored links. If you sign up or upgrade, we may earn a commission at no extra cost to you.
+        </p>
+        <div class="footer-links">
+          <a href="/disclosure">Affiliate Disclosure</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

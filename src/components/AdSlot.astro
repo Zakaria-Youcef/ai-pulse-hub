@@ -1,0 +1,58 @@
+---
+import NewsletterBar from "./NewsletterBar.astro";
+
+interface AdSlotConfig {
+  id: string;
+  slot: string;
+  active: boolean;
+  imageUrl?: string;
+  targetUrl?: string;
+  alt?: string;
+  startsAt?: string;
+  endsAt?: string;
+}
+const { ad, fallbackToNewsletter = true } = Astro.props as {
+  ad?: AdSlotConfig;
+  fallbackToNewsletter?: boolean;
+};
+const today = new Date().toISOString().slice(0, 10);
+const isValid =
+  Boolean(ad?.active) &&
+  Boolean(ad?.imageUrl) &&
+  Boolean(ad?.targetUrl) &&
+  (!ad?.startsAt || ad.startsAt <= today) &&
+  (!ad?.endsAt || ad.endsAt >= today);
+---
+{isValid ? (
+  <aside class="ad-slot" aria-label="Advertisement">
+    <span class="ad-label">Sponsored</span>
+    <a href={ad!.targetUrl} target="_blank" rel="noopener sponsored">
+      <img src={ad!.imageUrl} alt={ad!.alt || "Sponsored placement"} loading="lazy" />
+    </a>
+  </aside>
+) : fallbackToNewsletter ? (
+  <NewsletterBar compact />
+) : null}
+
+<style>
+  .ad-slot {
+    break-inside: avoid;
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--sand);
+    border-radius: var(--r-md);
+    padding: 0.9rem;
+    background: var(--surface);
+  }
+  .ad-label {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+  .ad-slot img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--r-sm);
+    display: block;
+  }
+</style>

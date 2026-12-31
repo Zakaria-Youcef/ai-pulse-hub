@@ -1,0 +1,16 @@
+[
+  {
+    "id": "pin-example-1",
+    "placement": "featured_deal",
+    "title": "Example AI Tool Pin",
+    "summary": "Short value proposition for the pinned tool.",
+    "catch": "Free trial with no card required.",
+    "url": "https://example.com",
+    "promoCode": null,
+    "badge": "Sponsored",
+    "newsletterDate": null,
+    "startsAt": "2026-12-31",
+    "endsAt": "2027-01-07",
+    "active": false
+  }
+]
