@@ -1,16 +1,16 @@
 [
   {
-    "id": "deal-6280152470",
-    "slug": "ph-ai-6280152470",
-    "title": "Figma for ChatGPT",
-    "url": "https://www.producthunt.com/products/figma",
+    "id": "deal-8674e6d5c9",
+    "slug": "ph-ai-8674e6d5c9",
+    "title": "Vercel Racing Club",
+    "url": "https://www.producthunt.com/products/vercel",
     "source": "Product Hunt AI",
     "badge": "Free Forever",
     "summary": "Discovered via Product Hunt AI. Verify current tier terms before signing up.",
     "catch": "Pending manual verification of limits and card requirements.",
     "promoCode": null,
     "isAffiliate": false,
-    "verifiedAt": "2026-12-31T19:40:59.126470+00:00",
+    "verifiedAt": "2027-01-01T06:02:17.165953+00:00",
     "status": "draft"
   },
   {
@@ -54,6 +54,20 @@
     "isAffiliate": false,
     "verifiedAt": "2026-12-31T00:00:00Z",
     "status": "active"
+  },
+  {
+    "id": "deal-6280152470",
+    "slug": "ph-ai-6280152470",
+    "title": "Figma for ChatGPT",
+    "url": "https://www.producthunt.com/products/figma",
+    "source": "Product Hunt AI",
+    "badge": "Free Forever",
+    "summary": "Discovered via Product Hunt AI. Verify current tier terms before signing up.",
+    "catch": "Pending manual verification of limits and card requirements.",
+    "promoCode": null,
+    "isAffiliate": false,
+    "verifiedAt": "2026-12-31T19:40:59.126470+00:00",
+    "status": "draft"
   },
   {
     "id": "deal-e6acacdcf7",
